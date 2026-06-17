@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Help Desk</title>
+
+    <style>
+        .ticketRow {
+            margin-bottom: 10px;
+            display: flex;
+        }
+
+        .idColum {
+            width: 50px;
+        }
+
+        .statusColum {
+            width: 50px;
+            margin-right: 50px;
+        }
+
+        .nameColum {
+            width: 150px;
+        }
+
+
+
+        .headerRow {
+            margin-bottom: 10px;
+            display: flex;
+            font-weight: bold;
+            border-bottom: 2px solid black;
+            margin-bottom: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1 style="text-align: center;">Ticket System</h1>
+
+    <input id="search" placeholder="Cautare ID nume status">
+    <button id="resetBtn">Reset</button>
+
+    <div id="result"></div>
+    <div id="details"></div>
+
+
+    <script>
+
+        let allTickets = [];
+        let result = document.getElementById("result");
+        
+
+        let search = document.getElementById("search");
+        search.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+                let filtru = allTickets.filter(function (ticket) {
+                    return (ticket.name.toLowerCase().includes(search.value.toLowerCase()) ||
+                        ticket.ticketID.includes(search.value) ||
+                        ticket.status.toLowerCase().includes(search.value.toLowerCase())
+
+                    );
+                });
+                renderTickets(filtru);
+            }
+        })
+
+
+        let reset = document.getElementById("resetBtn");
+        reset.addEventListener("click", function () {
+            search.value = "";
+            renderTickets(allTickets);
+        });
+
+        function loadTickets() {
+            fetch("Ticket.xml")
+                .then(function (response) {
+                    return response.text();
+                })
+                .then(function (xmlText) {
+                    let parser = new DOMParser();
+                    let xmlDoc = parser.parseFromString(xmlText, "text/xml");
+                    let tickets = xmlDoc.getElementsByTagName("ticket");
+
+                    for (let i = 0; i < tickets.length; i++) {
+
+                        let ticketID = tickets[i].getElementsByTagName("ticketId")[0].textContent;
+                        let name = tickets[i].getElementsByTagName("name")[0].textContent;
+                        let status = tickets[i].getElementsByTagName("status")[0].textContent;
+
+                        allTickets.push({
+                            ticketID,
+                            name,
+                            status
+                        });
+
+                    }
+                    renderTickets(allTickets);
+
+                })
+        }
+
+        loadTickets();
+
+
+        function renderTickets(allTickets) {
+
+            result.innerHTML = "";
+
+            let headerDiv = document.createElement("div");
+            headerDiv.classList.add("headerRow");
+
+            let headerId = document.createElement("div");
+            headerId.innerText = "ID";
+            headerId.classList.add("idColum");
+
+
+            let headerName = document.createElement("div");
+            headerName.innerText = "Name";
+            headerName.classList.add("nameColum");
+
+
+            let headerStatus = document.createElement("div");
+            headerStatus.innerText = "Status";
+            headerStatus.classList.add("statusColum");
+
+            headerDiv.appendChild(headerId);
+            headerDiv.appendChild(headerName);
+            headerDiv.appendChild(headerStatus);
+            result.appendChild(headerDiv);
+
+
+            for (let i = 0; i < allTickets.length; i++) {
+
+                let container = document.createElement("div");
+                container.classList.add("ticketRow");
+
+
+                let idDiv = document.createElement("div");
+                idDiv.innerText = allTickets[i].ticketID;
+                idDiv.classList.add("idColum");
+
+
+                let nameDiv = document.createElement("div");
+                nameDiv.innerText = allTickets[i].name;
+                nameDiv.classList.add("nameColum");
+
+                let statusDiv = document.createElement("div");
+                statusDiv.innerText = allTickets[i].status;
+                statusDiv.classList.add("statusColum");
+
+
+                let detaliiBtn = document.createElement("button");
+                detaliiBtn.innerText = "Detalii";
+                detaliiBtn.addEventListener("click", function () {
+                    
+                });
+
+                container.appendChild(idDiv);
+                container.appendChild(nameDiv);
+                container.appendChild(statusDiv);
+                container.appendChild(detaliiBtn);
+                result.appendChild(container);
+
+            }
+
+        }
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+
+<tickets>
+
+    <ticket>
+        <ticketId>1001</ticketId>
+        <name>Ion Popescu</name>
+        <phone>0712345678</phone>
+        <problem>Nu merge internetul</problem>
+        <department>Internet</department>
+        <status>Deschis</status>
+        <priority>High</priority>
+    </ticket>
+
+    <ticket>
+        <ticketId>1002</ticketId>
+        <name>Maria Ionescu</name>
+        <phone>0723456789</phone>
+        <problem>Factura prea mare</problem>
+        <department>Facturare</department>
+        <status>Deschis</status>
+        <priority>Medium</priority>
+    </ticket>
+
+    <ticket>
+        <ticketId>1003</ticketId>
+        <name>Andrei Georgescu</name>
+        <phone>0734567890</phone>
+        <problem>Eroare aplicatie mobila</problem>
+        <department>Tehnic</department>
+        <status>Inchis</status>
+        <priority>Low</priority>
+    </ticket>
+
+    <ticket>
+        <ticketId>1004</ticketId>
+        <name>Elena Dumitru</name>
+        <phone>0745678901</phone>
+        <problem>Nu functioneaza televizorul</problem>
+        <department>TV</department>
+        <status>Deschis</status>
+        <priority>High</priority>
+    </ticket>
+
+    <ticket>
+        <ticketId>1005</ticketId>
+        <name>Vlad Marin</name>
+        <phone>0756789012</phone>
+        <problem>Resetare parola</problem>
+        <department>Cont Client</department>
+        <status>Inchis</status>
+        <priority>Low</priority>
+    </ticket>
+
+    <ticket>
+        <ticketId>1006</ticketId>
+        <name>Cristina Pavel</name>
+        <phone>0767890123</phone>
+        <problem>Nu pot efectua plata</problem>
+        <department>Facturare</department>
+        <status>Deschis</status>
+        <priority>High</priority>
+    </ticket>
+
+    <ticket>
+        <ticketId>1007</ticketId>
+        <name>George Stan</name>
+        <phone>0778901234</phone>
+        <problem>Semnal internet slab</problem>
+        <department>Internet</department>
+        <status>Deschis</status>
+        <priority>Medium</priority>
+    </ticket>
+
+    <ticket>
+        <ticketId>1008</ticketId>
+        <name>Ana Radu</name>
+        <phone>0789012345</phone>
+        <problem>Canale TV lipsa</problem>
+        <department>TV</department>
+        <status>Inchis</status>
+        <priority>Medium</priority>
+    </ticket>
+
+    <ticket>
+        <ticketId>1009</ticketId>
+        <name>Paul Enache</name>
+        <phone>0790123456</phone>
+        <problem>Blocare cont</problem>
+        <department>Cont Client</department>
+        <status>Deschis</status>
+        <priority>High</priority>
+    </ticket>
+
+    <ticket>
+        <ticketId>1010</ticketId>
+        <name>Mihai Petrescu</name>
+        <phone>0701234567</phone>
+        <problem>Aplicatia nu porneste</problem>
+        <department>Tehnic</department>
+        <status>Deschis</status>
+        <priority>Medium</priority>
+    </ticket>
+
+</tickets>
